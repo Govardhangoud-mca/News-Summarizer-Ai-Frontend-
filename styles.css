@@ -1,0 +1,269 @@
+/* ---------------------------------------------------
+   GLOBAL STYLING
+--------------------------------------------------- */
+
+body {
+    font-family: "Poppins", sans-serif;
+    width: 390px;
+    padding: 12px;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe, #93c5fd);
+    animation: bgAnimation 12s infinite alternate;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+@keyframes bgAnimation {
+    0% { background: linear-gradient(135deg, #e0f2fe, #bfdbfe); }
+    100% { background: linear-gradient(135deg, #bfdbfe, #93c5fd); }
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+}
+
+/* ---------------------------------------------------
+   MAIN CONTAINER
+--------------------------------------------------- */
+
+.container {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark-mode .container {
+    background: rgba(30,41,59,0.6);
+}
+
+/* ---------------------------------------------------
+   HEADER
+--------------------------------------------------- */
+
+h2 {
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 21px;
+    text-align: center;
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---------------------------------------------------
+   TOP INFO ROW
+--------------------------------------------------- */
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+/* ---------------------------------------------------
+   CONTROLS
+--------------------------------------------------- */
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+.control-group {
+    width: 48%;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #2563eb;
+}
+
+/* ---------------------------------------------------
+   BUTTONS (COMPACT & DIFFERENT COLORS)
+--------------------------------------------------- */
+
+.buttons-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Base button styles */
+.buttons-row button {
+    padding: 9px;
+    border-radius: 12px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+/* Hover & active */
+.buttons-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.buttons-row button:active {
+    transform: scale(0.95);
+}
+
+/* Different button colors */
+#summarizeBtn {
+    background: linear-gradient(135deg, #10b981, #059669);   /* Green */
+}
+
+#refreshBtn {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);   /* Blue */
+}
+
+#toggleTheme {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #6b7280, #4b5563);   /* Gray */
+}
+
+#copyBtn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);   /* Yellow */
+}
+
+#downloadBtn {
+    background: linear-gradient(135deg, #ef4444, #dc2626);   /* Red */
+}
+
+/* Logout button */
+.logout-btn {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    padding: 7px 10px;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.logout-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ---------------------------------------------------
+   RESULT BOX
+--------------------------------------------------- */
+
+#resultBox {
+    margin-top: 12px;
+    padding: 12px;
+    background: rgba(243,244,246,0.85);
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.45;
+    animation: fadeIn 0.4s ease;
+}
+
+body.dark-mode #resultBox {
+    background: rgba(51,65,85,0.55);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------------------------------
+   LOADING FIXED
+--------------------------------------------------- */
+
+#loadingText {
+    font-size: 15px;
+    font-weight: 600;
+    animation: pulse 1.3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.65; transform: scale(0.98); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* DOTS animation */
+#loadingText::after {
+    content: "...";
+    animation: dots 1s infinite steps(3);
+}
+
+@keyframes dots {
+    0% { content: "."; }
+    50% { content: ".."; }
+    100% { content: "..."; }
+}
+
+/* 🚀 STOP animation when hidden */
+.hidden #loadingText,
+.hidden #loadingText::after {
+    animation: none !important;
+    content: "" !important;
+}
+
+#loading.hidden {
+    display: none !important;
+}
+
+/* ---------------------------------------------------
+   LOGIN WARNING
+--------------------------------------------------- */
+
+.alert-text {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.login-redirect-btn {
+    padding: 9px;
+    background: #dc2626;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------
+   HIDDEN UTILITY CLASS
+--------------------------------------------------- */
+
+.hidden {
+    display: none;
+}
+/* ---------- HISTORY BUTTON ---------- */
+
+.history-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 16px;
+
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: white;
+
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.history-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
+}
+
+.history-btn:active {
+    transform: scale(0.96);
+}

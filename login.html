@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login - AI News Summarizer</title>
+    <link rel="stylesheet" href="auth.css">
+
+    <!-- FIX FOR HALF SCREEN / CROPPING -->
+    <style>
+        html, body {
+            width: 380px !important;
+            height: 600px !important;
+            min-height: 600px !important;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        body {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-card">
+        <h2 class="logo"><span>🧠</span> AI News Summarizer</h2>
+        <p class="subtitle">Sign in to continue</p>
+
+        <input type="text" id="loginUsername" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+
+        <button id="submitLoginBtn" class="primary-btn">Login</button>
+
+        <div id="authMessage"></div>
+
+        <div class="separator">OR</div>
+
+        <button id="googleLoginBtn" class="google-btn">
+            <img src="google.png" alt="G"> Sign in with Google
+        </button>
+
+        <p class="bottom-text">
+            Don't have an account? <a href="register.html">Register</a>
+        </p>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Register - AI News Summarizer</title>
+    <link rel="stylesheet" href="auth.css">
+
+    <!-- FIX FOR HALF SCREEN / CROPPING -->
+    <style>
+        html, body {
+            width: 380px !important;
+            height: 600px !important;
+            min-height: 600px !important;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        body {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-card">
+        <h2 class="logo"><span>🧠</span> AI News Summarizer</h2>
+        <p class="subtitle">Create a new account</p>
+
+        <input type="text" id="registerName" placeholder="Full Name">
+        <input type="text" id="registerEmail" placeholder="Email">
+        <input type="password" id="registerPassword" placeholder="Password">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+        <button id="submitRegisterBtn" class="primary-btn">Register</button>
+
+        <div id="authMessage"></div>
+
+        <div class="separator">OR</div>
+
+        <button id="googleRegisterBtn" class="google-btn">
+            <img src="google.png" alt="G"> Register with Google
+        </button>
+
+        <p class="bottom-text">
+            Already have an account? <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
